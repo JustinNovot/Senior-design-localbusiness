@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Justin Novotney — Unstoppable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="A modern, high-energy one-page site to hype up Justin Novotney." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:rgba(255,255,255,0.72);
+      --accent:#7c3aed; /* violet */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 400px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  linear-gradient(180deg, var(--bg), #071026 60%);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:48px 24px}
+
+    /* Header / Hero */
+    header{display:flex;align-items:center;gap:28px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{
+      width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#041025;box-shadow:0 8px 30px rgba(12,10,20,0.6);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;padding:10px 16px;border-radius:12px;font-weight:600;color:#041025;cursor:pointer;box-shadow:0 8px 30px rgba(124,58,237,0.12)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;margin-top:48px}
+    .hero h1{font-size:48px;margin:0;line-height:1;letter-spacing:-1px}
+    .eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1.6px}
+    .lead{color:var(--muted);margin-top:14px;font-size:18px}
+
+    .pulse{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.14), rgba(6,182,212,0.09));border:1px solid rgba(255,255,255,0.03)}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:16px;backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid var(--glass)}
+    .card h3{margin:0 0 8px 0}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card .cta{margin-top:14px;display:flex;gap:8px}
+
+    /* Feature strip */
+    .feature{margin-top:48px;background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.03));padding:22px;border-radius:14px;border:1px solid var(--glass-2);display:flex;gap:20px;align-items:center}
+    .feature .num{font-weight:800;font-size:36px;color:var(--accent)}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:56px;color:rgba(255,255,255,0.26);text-align:center;padding-bottom:20px}
+
+    /* Animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .float{animation:floaty 4s ease-in-out infinite}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr;}
+      header{flex-direction:column;align-items:flex-start}
+    }
+
+    /* subtle entrance */
+    .reveal{opacity:0;transform:translateY(12px);animation:reveal 0.7s forwards}
+    .reveal.delay-1{animation-delay:0.12s}
+    .reveal.delay-2{animation-delay:0.22s}
+    .reveal.delay-3{animation-delay:0.34s}
+    @keyframes reveal{to{opacity:1;transform:none}}
+
+    /* small utility */
+    .muted{color:var(--muted)}
+    a{color:inherit;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">JN</div>
+        <div>
+          <div class="eyebrow">Justin Novotney</div>
+          <div class="muted">Momentum • Innovation • Unstoppable</div>
+        </div>
+      </div>
+      <nav>
+        <button class="ghost">About</button>
+        <button class="ghost">Highlights</button>
+        <button class="btn">Join the Hype</button>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section>
+        <div class="eyebrow reveal delay-1">Meet the energy</div>
+        <h1 class="reveal delay-2">Justin Novotney — <span style="color:var(--accent)">Relentless</span> by design.</h1>
+        <p class="lead reveal delay-3">A modern force who blends creative vision with energy that moves rooms, markets, and teams. This is where big ideas and bigger results collide.</p>
+
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn reveal delay-2">See Highlights</button>
+          <button class="ghost reveal delay-3">Contact</button>
+        </div>
+
+        <div class="cards" style="margin-top:28px">
+          <article class="card reveal delay-1">
+            <h3>Relentless Execution</h3>
+            <p>Transforms ideas into results—with speed, polish, and purpose.</p>
+            <div class="cta"><button class="ghost">Read</button></div>
+          </article>
+          <article class="card reveal delay-2">
+            <h3>Creative Leadership</h3>
+            <p>Builds teams and products people love. Designs with empathy, ships with confidence.</p>
+            <div class="cta"><button class="ghost">Explore</button></div>
+          </article>
+          <article class="card reveal delay-3">
+            <h3>Impact That Scales</h3>
+            <p>From one-room workshops to large-scale launches — the results speak for themselves.</p>
+            <div class="cta"><button class="ghost">See Proof</button></div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="float" style="padding:20px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass);box-shadow:0 12px 40px rgba(2,6,23,0.6)">
+        <div style="width:340px;max-width:100%">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Justin Novotney" style="width:100%;border-radius:12px;display:block;object-fit:cover;height:220px;margin-bottom:14px">
+          <h3 style="margin:0 0 8px 0">Justin Novotney</h3>
+          <p class="muted" style="margin:0 0 10px 0">Vision-driven leader • Speaker • Builder</p>
+          <p class="muted" style="font-size:13px;margin-bottom:12px">Ready to collaborate, speak, and create work that matters.</p>
+          <div style="display:flex;gap:10px">
+            <button class="btn" onclick="cta('highlights')">Highlights</button>
+            <button class="ghost" onclick="cta('contact')">Contact</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="feature">
+      <div style="flex:0 0 84px;text-align:center">
+        <div class="num">10x</div>
+        <div class="muted" style="font-size:13px">Growth Mindset</div>
+      </div>
+      <div>
+        <strong>Built for scale.</strong>
+        <p class="muted" style="margin-top:6px">Justin combines product sense, hustle, and a relentless focus on outcomes. Expect elegant thinking and measurable wins.</p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Justin Novotney — All Hype, All Heart.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // small CTA handler (demo)
+    function cta(to){
+      if(to==='contact'){
+        alert('Email: hello@justinnovotney.example — (replace with real contact)');
+      } else {
+        // scroll to cards
+        document.querySelector('.cards').scrollIntoView({behavior:'smooth'});
+      }
+    }
+
+    // reveal elements on load (lightweight)
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.reveal').forEach((el,i)=>{
+        // leave CSS animation to do the work; ensure elements are visible
+      });
+    });
+  </script>
+</body>
+</html>
